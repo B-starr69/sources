@@ -394,7 +394,7 @@ function chaptersHtml(bookId, page) {
     return fetchUrl(url);
   }
 
-  // Otherwise, fetch all pages sequentially with the smart rate-limited loop
+  // Otherwise, fetch all pages in order (the app paces requests: see rate_limit in metadata.json)
   var allHtml = "";
   var pageNum = 1;
   var seenChapters = {};
@@ -426,11 +426,6 @@ function chaptersHtml(bookId, page) {
 
     allHtml += rawData;
     pageNum++;
-
-    // Sleep for 200ms between requests to prevent rate limiting
-    if (typeof sleep === "function") {
-      sleep(200);
-    }
 
     // Safety cap at 200 pages to prevent runaway loops
     if (pageNum > 200) {

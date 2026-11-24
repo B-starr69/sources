@@ -8,6 +8,10 @@
   "config": {
     "script_path": "sources/novelfire/index.js",
     "default_format": "web_novel",
+    "rate_limit": {
+      "requests": 3,
+      "per_seconds": 1
+    },
     "home": {
       "fetch": {
         "engine": "js"
