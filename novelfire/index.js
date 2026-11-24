@@ -21,6 +21,14 @@ function cleanField(str) {
 // Home page: one section per <section class="container vspace">, with the
 // Ranking section split into its tabs. Each book carries its title and cover so
 // the app can show it without opening the book's page first.
+// Browse filters that list a home section in full, so the app can offer "See more".
+// Only sections the browse listing can reproduce faithfully get one.
+var SECTION_BROWSE = {
+  "Ranking - Most Read": { sort: "total-view" },
+  "Ranking - User Rated": { sort: "rating-score-top" },
+  "Completed Stories": { sort: "rank-top", status: "1" },
+};
+
 function parseHome(html) {
   var doc = parseHtml(html);
   var sections = [];
@@ -52,6 +60,9 @@ function parseHome(html) {
     }
   });
 
+  sections.forEach(function (section) {
+    section.browse = SECTION_BROWSE[section.title] || null;
+  });
   return sections;
 }
 
@@ -167,7 +178,45 @@ function parseBookDetails(html) {
     chapters_count: chapters_count,
     genres: genres,
     summary: summary,
+    extra: detailsExtra(html),
   };
+}
+
+/** Stats from the book page the app shows as they are: rank, views, reviews... */
+function detailsExtra(html) {
+  var doc = parseHtml(html);
+  var extra = [];
+  var add = function (label, value) {
+    value = (value || "").replace(/\s+/g, " ").trim();
+    if (value) extra.push({ label: label, value: value });
+  };
+
+  var rank = doc.selectFirst(".novel-info .rank");
+  var rankMatch = rank && /(\d[\d,]*)/.exec(rank.text());
+  if (rankMatch) add("Rank", "#" + rankMatch[1]);
+
+  // <span><strong>75.7M</strong><small>Views</small></span>; chapters and status are shown elsewhere.
+  doc.select(".header-stats span").forEach(function (span) {
+    var strong = span.selectFirst("strong");
+    var small = span.selectFirst("small");
+    if (!strong || !small) return;
+    var label = small.text().trim();
+    if (label === "Views" || label === "Bookmarked") add(label, strong.text());
+  });
+
+  var reviews = doc.selectFirst(".reviews-latest-container");
+  var reviewsMatch = reviews && /Reviews from\s+([\d,.]+[KM]?)\s+readers/i.exec(reviews.text());
+  if (reviewsMatch) add("Reviews", reviewsMatch[1]);
+
+  var latest = doc.selectFirst(".chapter-latest-container .body");
+  if (latest) {
+    var text = latest.text().replace(/\s+/g, " ");
+    var updated = /Updated\s+(.+)$/i.exec(text);
+    var chapter = /Novel Chapters\s+(.*?)\s+Updated/i.exec(text);
+    if (chapter) add("Latest", chapter[1]);
+    if (updated) add("Updated", updated[1]);
+  }
+  return extra;
 }
 
 function parseChapters(html) {
@@ -268,6 +317,11 @@ function parseListing(html) {
     var ratingEl = item.selectFirst(".info-rating");
     var rating = ratingEl ? parseFloat(ratingEl.attr("data-rating")) : NaN;
     var statusEl = item.selectFirst(".status");
+    var extra = [];
+    item.select(".novel-stats span, .novel-stats strong").forEach(function (stat) {
+      var rank = /^\s*Rank\s+([\d,]+)/i.exec(stat.text());
+      if (rank && extra.length === 0) extra.push({ label: "Rank", value: "#" + rank[1] });
+    });
 
     books.push({
       id: idMatch[1],
@@ -276,6 +330,7 @@ function parseListing(html) {
       chapters_count: chaptersMatch ? parseInt(chaptersMatch[1].replace(/,/g, ""), 10) : 0,
       rating: isNaN(rating) ? null : rating,
       status: statusEl ? statusEl.text().trim() : null,
+      extra: extra,
     });
   });
   return { books: books, has_next_page: !!doc.selectFirst("a[rel='next']") };
