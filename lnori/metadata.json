@@ -6,6 +6,7 @@
   "icon_url": "https://cdn.lnori.com/icons/w-16.png",
   "description": "Light novel series and volumes",
   "config": {
+    "language": "en",
     "script_path": "sources/lnori/index.js",
     "default_format": "novel",
     "home": {
