@@ -18,6 +18,24 @@ function cleanHtml(htmlStr) {
 function cleanField(str) {
   return cleanHtml(str).replace(/\s+/g, " ");
 }
+
+/**
+ * Some author fields on the site hold a broken link instead of a name, e.g.
+ * `Editor:+CKtalon/" class="a1" title="Cuttlefish That Loves DivingEditor: CKtalon">Cuttlefish That`.
+ * Recover the name from the title attribute (the most complete copy), drop the
+ * credit glued onto it, and fall back to the link text.
+ */
+function cleanAuthor(author) {
+  if (!/="|">/.test(author)) return author.trim();
+  var credit = /\s*(Editor|Translator|Translated by|Edited by)\s*:.*$/i;
+  var title = /title="([^"]*)/.exec(author);
+  var name = title ? title[1].replace(credit, "").trim() : "";
+  if (!name) {
+    var parts = author.split(">");
+    name = parts[parts.length - 1].replace(credit, "").trim();
+  }
+  return name;
+}
 // Home page: one section per <section class="container vspace">, with the
 // Ranking section split into its tabs. Each book carries its title and cover so
 // the app can show it without opening the book's page first.
@@ -116,7 +134,7 @@ function parseBookDetails(html) {
   /class="property-item"><span itemprop="author">([\s\S]*?)<\/span>/.exec(
     html,
   );
-  if (authorMatch) author = cleanField(authorMatch[1]);
+  if (authorMatch) author = cleanAuthor(cleanField(authorMatch[1]));
 
   var cover_url = "";
   var coverMatch =
