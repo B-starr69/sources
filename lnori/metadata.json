@@ -4,7 +4,7 @@
   "cover_url_pattern": "https://cdn.lnori.com/cover/",
   "name": "Lnori",
   "icon_url": "https://cdn.lnori.com/icons/w-16.png",
-  "description": "Light novel series and volumes",
+  "description": "Light novel series and volumes, with browsing by genre, length and age",
   "config": {
     "language": "en",
     "script_path": "sources/lnori/index.js",
@@ -48,6 +48,1249 @@
       "parse": {
         "engine": "js"
       }
+    },
+    "browse": {
+      "fetch": {
+        "engine": "js"
+      },
+      "parse": {
+        "engine": "js"
+      },
+      "filters": [
+        {
+          "id": "sort",
+          "name": "Sort by",
+          "type": "select",
+          "default": "popular",
+          "options": [
+            {
+              "name": "Popularity",
+              "value": "popular"
+            },
+            {
+              "name": "Newest series",
+              "value": "newest"
+            },
+            {
+              "name": "Oldest series",
+              "value": "oldest"
+            },
+            {
+              "name": "Most volumes",
+              "value": "volumes"
+            },
+            {
+              "name": "Title A–Z",
+              "value": "title"
+            }
+          ]
+        },
+        {
+          "id": "length",
+          "name": "Length",
+          "type": "select",
+          "options": [
+            {
+              "name": "Any",
+              "value": "any"
+            },
+            {
+              "name": "Single volume",
+              "value": "1,1"
+            },
+            {
+              "name": "2–5 volumes",
+              "value": "2,5"
+            },
+            {
+              "name": "6–10 volumes",
+              "value": "6,10"
+            },
+            {
+              "name": "11–20 volumes",
+              "value": "11,20"
+            },
+            {
+              "name": "Over 20 volumes",
+              "value": "21,0"
+            }
+          ]
+        },
+        {
+          "id": "genres",
+          "name": "Genres (all of)",
+          "type": "multi_select",
+          "options": [
+            {
+              "name": "Academy",
+              "value": "academy"
+            },
+            {
+              "name": "Action",
+              "value": "action"
+            },
+            {
+              "name": "Adult Protagonist",
+              "value": "adult protagonist"
+            },
+            {
+              "name": "Adventure",
+              "value": "adventure"
+            },
+            {
+              "name": "Age Gap",
+              "value": "age gap"
+            },
+            {
+              "name": "Airhead",
+              "value": "airhead"
+            },
+            {
+              "name": "Alchemy",
+              "value": "alchemy"
+            },
+            {
+              "name": "Animals",
+              "value": "animals"
+            },
+            {
+              "name": "Anime Tie-in",
+              "value": "anime tie-in"
+            },
+            {
+              "name": "Aristocracy",
+              "value": "aristocracy"
+            },
+            {
+              "name": "Battle",
+              "value": "battle"
+            },
+            {
+              "name": "Books",
+              "value": "books"
+            },
+            {
+              "name": "Boys Love",
+              "value": "boys love"
+            },
+            {
+              "name": "Business",
+              "value": "business"
+            },
+            {
+              "name": "Camping",
+              "value": "camping"
+            },
+            {
+              "name": "Childhood Friend",
+              "value": "childhood friend"
+            },
+            {
+              "name": "Chinese Ambience",
+              "value": "chinese ambience"
+            },
+            {
+              "name": "Chuunibyou",
+              "value": "chuunibyou"
+            },
+            {
+              "name": "Combat",
+              "value": "combat"
+            },
+            {
+              "name": "Comedy",
+              "value": "comedy"
+            },
+            {
+              "name": "Contract Marriage",
+              "value": "contract marriage"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking"
+            },
+            {
+              "name": "Crime",
+              "value": "crime"
+            },
+            {
+              "name": "Cross-dressing",
+              "value": "cross-dressing"
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            },
+            {
+              "name": "Dark Fantasy",
+              "value": "dark fantasy"
+            },
+            {
+              "name": "Demon Lord",
+              "value": "demon lord"
+            },
+            {
+              "name": "Demons",
+              "value": "demons"
+            },
+            {
+              "name": "Dragons",
+              "value": "dragons"
+            },
+            {
+              "name": "Drama",
+              "value": "drama"
+            },
+            {
+              "name": "Dungeon",
+              "value": "dungeon"
+            },
+            {
+              "name": "Dungeon Diving",
+              "value": "dungeon diving"
+            },
+            {
+              "name": "Dystopian",
+              "value": "dystopian"
+            },
+            {
+              "name": "Ecchi",
+              "value": "ecchi"
+            },
+            {
+              "name": "Elf",
+              "value": "elf"
+            },
+            {
+              "name": "Enemies To Lovers",
+              "value": "enemies to lovers"
+            },
+            {
+              "name": "Fairies",
+              "value": "fairies"
+            },
+            {
+              "name": "Familiars",
+              "value": "familiars"
+            },
+            {
+              "name": "Family",
+              "value": "family"
+            },
+            {
+              "name": "Fanservice",
+              "value": "fanservice"
+            },
+            {
+              "name": "Fantasy",
+              "value": "fantasy"
+            },
+            {
+              "name": "Fantasy World",
+              "value": "fantasy world"
+            },
+            {
+              "name": "Female Protagonist",
+              "value": "female protagonist"
+            },
+            {
+              "name": "First Person",
+              "value": "first person"
+            },
+            {
+              "name": "Fish Out Of Water",
+              "value": "fish out of water"
+            },
+            {
+              "name": "Food",
+              "value": "food"
+            },
+            {
+              "name": "Friendship",
+              "value": "friendship"
+            },
+            {
+              "name": "Futuristic",
+              "value": "futuristic"
+            },
+            {
+              "name": "Game Elements",
+              "value": "game elements"
+            },
+            {
+              "name": "Gamer Protagonist",
+              "value": "gamer protagonist"
+            },
+            {
+              "name": "Gender Bender",
+              "value": "gender bender"
+            },
+            {
+              "name": "Genius",
+              "value": "genius"
+            },
+            {
+              "name": "Girls Love",
+              "value": "girls love"
+            },
+            {
+              "name": "Guns",
+              "value": "guns"
+            },
+            {
+              "name": "Harem",
+              "value": "harem"
+            },
+            {
+              "name": "Heartwarming",
+              "value": "heartwarming"
+            },
+            {
+              "name": "High Fantasy",
+              "value": "high fantasy"
+            },
+            {
+              "name": "High School",
+              "value": "high school"
+            },
+            {
+              "name": "Historical",
+              "value": "historical"
+            },
+            {
+              "name": "Historical Fantasy",
+              "value": "historical fantasy"
+            },
+            {
+              "name": "Horror",
+              "value": "horror"
+            },
+            {
+              "name": "Humor",
+              "value": "humor"
+            },
+            {
+              "name": "Invention",
+              "value": "invention"
+            },
+            {
+              "name": "Isekai",
+              "value": "isekai"
+            },
+            {
+              "name": "Josei",
+              "value": "josei"
+            },
+            {
+              "name": "Knights",
+              "value": "knights"
+            },
+            {
+              "name": "LGBTQ",
+              "value": "lgbtq"
+            },
+            {
+              "name": "Lighthearted",
+              "value": "lighthearted"
+            },
+            {
+              "name": "Literary",
+              "value": "literary"
+            },
+            {
+              "name": "Magic",
+              "value": "magic"
+            },
+            {
+              "name": "Magic Academy",
+              "value": "magic academy"
+            },
+            {
+              "name": "Magical Weapons",
+              "value": "magical weapons"
+            },
+            {
+              "name": "Maid",
+              "value": "maid"
+            },
+            {
+              "name": "Male Protagonist",
+              "value": "male protagonist"
+            },
+            {
+              "name": "Manga Tie-in",
+              "value": "manga tie-in"
+            },
+            {
+              "name": "Marriage",
+              "value": "marriage"
+            },
+            {
+              "name": "Martial Arts",
+              "value": "martial arts"
+            },
+            {
+              "name": "Master And Servant",
+              "value": "master and servant"
+            },
+            {
+              "name": "Mature",
+              "value": "mature"
+            },
+            {
+              "name": "Mecha",
+              "value": "mecha"
+            },
+            {
+              "name": "Medieval",
+              "value": "medieval"
+            },
+            {
+              "name": "Military",
+              "value": "military"
+            },
+            {
+              "name": "Modern Day",
+              "value": "modern day"
+            },
+            {
+              "name": "Moe",
+              "value": "moe"
+            },
+            {
+              "name": "Monster Girls",
+              "value": "monster girls"
+            },
+            {
+              "name": "Monster Taming",
+              "value": "monster taming"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters"
+            },
+            {
+              "name": "Multiple POV",
+              "value": "multiple pov"
+            },
+            {
+              "name": "Mystery",
+              "value": "mystery"
+            },
+            {
+              "name": "Nobility",
+              "value": "nobility"
+            },
+            {
+              "name": "Not The Hero",
+              "value": "not the hero"
+            },
+            {
+              "name": "OP Power",
+              "value": "op power"
+            },
+            {
+              "name": "OP Protagonist",
+              "value": "op protagonist"
+            },
+            {
+              "name": "Ordinary Protagonist",
+              "value": "ordinary protagonist"
+            },
+            {
+              "name": "Otaku",
+              "value": "otaku"
+            },
+            {
+              "name": "Otome",
+              "value": "otome"
+            },
+            {
+              "name": "Otome Game",
+              "value": "otome game"
+            },
+            {
+              "name": "Overpowered",
+              "value": "overpowered"
+            },
+            {
+              "name": "Paranormal",
+              "value": "paranormal"
+            },
+            {
+              "name": "Past Life",
+              "value": "past life"
+            },
+            {
+              "name": "Period Piece",
+              "value": "period piece"
+            },
+            {
+              "name": "Personal Growth",
+              "value": "personal growth"
+            },
+            {
+              "name": "Political Marriage",
+              "value": "political marriage"
+            },
+            {
+              "name": "Politics",
+              "value": "politics"
+            },
+            {
+              "name": "Princess",
+              "value": "princess"
+            },
+            {
+              "name": "Reincarnation",
+              "value": "reincarnation"
+            },
+            {
+              "name": "Revenge",
+              "value": "revenge"
+            },
+            {
+              "name": "Reverse Harem",
+              "value": "reverse harem"
+            },
+            {
+              "name": "Rewriting History",
+              "value": "rewriting history"
+            },
+            {
+              "name": "Romance",
+              "value": "romance"
+            },
+            {
+              "name": "Romantic Fantasy",
+              "value": "romantic fantasy"
+            },
+            {
+              "name": "RPG",
+              "value": "rpg"
+            },
+            {
+              "name": "Satire",
+              "value": "satire"
+            },
+            {
+              "name": "School",
+              "value": "school"
+            },
+            {
+              "name": "School Life",
+              "value": "school life"
+            },
+            {
+              "name": "Sci-Fi",
+              "value": "sci-fi"
+            },
+            {
+              "name": "Seinen",
+              "value": "seinen"
+            },
+            {
+              "name": "Shoujo",
+              "value": "shoujo"
+            },
+            {
+              "name": "Shounen",
+              "value": "shounen"
+            },
+            {
+              "name": "Slice Of Life",
+              "value": "slice of life"
+            },
+            {
+              "name": "Slow Life",
+              "value": "slow life"
+            },
+            {
+              "name": "Snarky Protagonist",
+              "value": "snarky protagonist"
+            },
+            {
+              "name": "Sorcery",
+              "value": "sorcery"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy"
+            },
+            {
+              "name": "Strong Female Lead",
+              "value": "strong female lead"
+            },
+            {
+              "name": "Supernatural",
+              "value": "supernatural"
+            },
+            {
+              "name": "Superpowers",
+              "value": "superpowers"
+            },
+            {
+              "name": "Survival",
+              "value": "survival"
+            },
+            {
+              "name": "Sword And Sorcery",
+              "value": "sword and sorcery"
+            },
+            {
+              "name": "Thriller",
+              "value": "thriller"
+            },
+            {
+              "name": "Time Travel",
+              "value": "time travel"
+            },
+            {
+              "name": "Tsundere",
+              "value": "tsundere"
+            },
+            {
+              "name": "Underdog",
+              "value": "underdog"
+            },
+            {
+              "name": "Unique Ability",
+              "value": "unique ability"
+            },
+            {
+              "name": "Vampire",
+              "value": "vampire"
+            },
+            {
+              "name": "Video Game",
+              "value": "video game"
+            },
+            {
+              "name": "Video Game Related",
+              "value": "video game related"
+            },
+            {
+              "name": "Video Game Tie-in",
+              "value": "video game tie-in"
+            },
+            {
+              "name": "Villainess",
+              "value": "villainess"
+            },
+            {
+              "name": "Violence",
+              "value": "violence"
+            },
+            {
+              "name": "VRMMO",
+              "value": "vrmmo"
+            },
+            {
+              "name": "War",
+              "value": "war"
+            },
+            {
+              "name": "Weak Protagonist",
+              "value": "weak protagonist"
+            },
+            {
+              "name": "Witch",
+              "value": "witch"
+            },
+            {
+              "name": "Zero To Hero",
+              "value": "zero to hero"
+            }
+          ]
+        },
+        {
+          "id": "exclude_genres",
+          "name": "Exclude genres",
+          "type": "multi_select",
+          "options": [
+            {
+              "name": "Academy",
+              "value": "academy"
+            },
+            {
+              "name": "Action",
+              "value": "action"
+            },
+            {
+              "name": "Adult Protagonist",
+              "value": "adult protagonist"
+            },
+            {
+              "name": "Adventure",
+              "value": "adventure"
+            },
+            {
+              "name": "Age Gap",
+              "value": "age gap"
+            },
+            {
+              "name": "Airhead",
+              "value": "airhead"
+            },
+            {
+              "name": "Alchemy",
+              "value": "alchemy"
+            },
+            {
+              "name": "Animals",
+              "value": "animals"
+            },
+            {
+              "name": "Anime Tie-in",
+              "value": "anime tie-in"
+            },
+            {
+              "name": "Aristocracy",
+              "value": "aristocracy"
+            },
+            {
+              "name": "Battle",
+              "value": "battle"
+            },
+            {
+              "name": "Books",
+              "value": "books"
+            },
+            {
+              "name": "Boys Love",
+              "value": "boys love"
+            },
+            {
+              "name": "Business",
+              "value": "business"
+            },
+            {
+              "name": "Camping",
+              "value": "camping"
+            },
+            {
+              "name": "Childhood Friend",
+              "value": "childhood friend"
+            },
+            {
+              "name": "Chinese Ambience",
+              "value": "chinese ambience"
+            },
+            {
+              "name": "Chuunibyou",
+              "value": "chuunibyou"
+            },
+            {
+              "name": "Combat",
+              "value": "combat"
+            },
+            {
+              "name": "Comedy",
+              "value": "comedy"
+            },
+            {
+              "name": "Contract Marriage",
+              "value": "contract marriage"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking"
+            },
+            {
+              "name": "Crime",
+              "value": "crime"
+            },
+            {
+              "name": "Cross-dressing",
+              "value": "cross-dressing"
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            },
+            {
+              "name": "Dark Fantasy",
+              "value": "dark fantasy"
+            },
+            {
+              "name": "Demon Lord",
+              "value": "demon lord"
+            },
+            {
+              "name": "Demons",
+              "value": "demons"
+            },
+            {
+              "name": "Dragons",
+              "value": "dragons"
+            },
+            {
+              "name": "Drama",
+              "value": "drama"
+            },
+            {
+              "name": "Dungeon",
+              "value": "dungeon"
+            },
+            {
+              "name": "Dungeon Diving",
+              "value": "dungeon diving"
+            },
+            {
+              "name": "Dystopian",
+              "value": "dystopian"
+            },
+            {
+              "name": "Ecchi",
+              "value": "ecchi"
+            },
+            {
+              "name": "Elf",
+              "value": "elf"
+            },
+            {
+              "name": "Enemies To Lovers",
+              "value": "enemies to lovers"
+            },
+            {
+              "name": "Fairies",
+              "value": "fairies"
+            },
+            {
+              "name": "Familiars",
+              "value": "familiars"
+            },
+            {
+              "name": "Family",
+              "value": "family"
+            },
+            {
+              "name": "Fanservice",
+              "value": "fanservice"
+            },
+            {
+              "name": "Fantasy",
+              "value": "fantasy"
+            },
+            {
+              "name": "Fantasy World",
+              "value": "fantasy world"
+            },
+            {
+              "name": "Female Protagonist",
+              "value": "female protagonist"
+            },
+            {
+              "name": "First Person",
+              "value": "first person"
+            },
+            {
+              "name": "Fish Out Of Water",
+              "value": "fish out of water"
+            },
+            {
+              "name": "Food",
+              "value": "food"
+            },
+            {
+              "name": "Friendship",
+              "value": "friendship"
+            },
+            {
+              "name": "Futuristic",
+              "value": "futuristic"
+            },
+            {
+              "name": "Game Elements",
+              "value": "game elements"
+            },
+            {
+              "name": "Gamer Protagonist",
+              "value": "gamer protagonist"
+            },
+            {
+              "name": "Gender Bender",
+              "value": "gender bender"
+            },
+            {
+              "name": "Genius",
+              "value": "genius"
+            },
+            {
+              "name": "Girls Love",
+              "value": "girls love"
+            },
+            {
+              "name": "Guns",
+              "value": "guns"
+            },
+            {
+              "name": "Harem",
+              "value": "harem"
+            },
+            {
+              "name": "Heartwarming",
+              "value": "heartwarming"
+            },
+            {
+              "name": "High Fantasy",
+              "value": "high fantasy"
+            },
+            {
+              "name": "High School",
+              "value": "high school"
+            },
+            {
+              "name": "Historical",
+              "value": "historical"
+            },
+            {
+              "name": "Historical Fantasy",
+              "value": "historical fantasy"
+            },
+            {
+              "name": "Horror",
+              "value": "horror"
+            },
+            {
+              "name": "Humor",
+              "value": "humor"
+            },
+            {
+              "name": "Invention",
+              "value": "invention"
+            },
+            {
+              "name": "Isekai",
+              "value": "isekai"
+            },
+            {
+              "name": "Josei",
+              "value": "josei"
+            },
+            {
+              "name": "Knights",
+              "value": "knights"
+            },
+            {
+              "name": "LGBTQ",
+              "value": "lgbtq"
+            },
+            {
+              "name": "Lighthearted",
+              "value": "lighthearted"
+            },
+            {
+              "name": "Literary",
+              "value": "literary"
+            },
+            {
+              "name": "Magic",
+              "value": "magic"
+            },
+            {
+              "name": "Magic Academy",
+              "value": "magic academy"
+            },
+            {
+              "name": "Magical Weapons",
+              "value": "magical weapons"
+            },
+            {
+              "name": "Maid",
+              "value": "maid"
+            },
+            {
+              "name": "Male Protagonist",
+              "value": "male protagonist"
+            },
+            {
+              "name": "Manga Tie-in",
+              "value": "manga tie-in"
+            },
+            {
+              "name": "Marriage",
+              "value": "marriage"
+            },
+            {
+              "name": "Martial Arts",
+              "value": "martial arts"
+            },
+            {
+              "name": "Master And Servant",
+              "value": "master and servant"
+            },
+            {
+              "name": "Mature",
+              "value": "mature"
+            },
+            {
+              "name": "Mecha",
+              "value": "mecha"
+            },
+            {
+              "name": "Medieval",
+              "value": "medieval"
+            },
+            {
+              "name": "Military",
+              "value": "military"
+            },
+            {
+              "name": "Modern Day",
+              "value": "modern day"
+            },
+            {
+              "name": "Moe",
+              "value": "moe"
+            },
+            {
+              "name": "Monster Girls",
+              "value": "monster girls"
+            },
+            {
+              "name": "Monster Taming",
+              "value": "monster taming"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters"
+            },
+            {
+              "name": "Multiple POV",
+              "value": "multiple pov"
+            },
+            {
+              "name": "Mystery",
+              "value": "mystery"
+            },
+            {
+              "name": "Nobility",
+              "value": "nobility"
+            },
+            {
+              "name": "Not The Hero",
+              "value": "not the hero"
+            },
+            {
+              "name": "OP Power",
+              "value": "op power"
+            },
+            {
+              "name": "OP Protagonist",
+              "value": "op protagonist"
+            },
+            {
+              "name": "Ordinary Protagonist",
+              "value": "ordinary protagonist"
+            },
+            {
+              "name": "Otaku",
+              "value": "otaku"
+            },
+            {
+              "name": "Otome",
+              "value": "otome"
+            },
+            {
+              "name": "Otome Game",
+              "value": "otome game"
+            },
+            {
+              "name": "Overpowered",
+              "value": "overpowered"
+            },
+            {
+              "name": "Paranormal",
+              "value": "paranormal"
+            },
+            {
+              "name": "Past Life",
+              "value": "past life"
+            },
+            {
+              "name": "Period Piece",
+              "value": "period piece"
+            },
+            {
+              "name": "Personal Growth",
+              "value": "personal growth"
+            },
+            {
+              "name": "Political Marriage",
+              "value": "political marriage"
+            },
+            {
+              "name": "Politics",
+              "value": "politics"
+            },
+            {
+              "name": "Princess",
+              "value": "princess"
+            },
+            {
+              "name": "Reincarnation",
+              "value": "reincarnation"
+            },
+            {
+              "name": "Revenge",
+              "value": "revenge"
+            },
+            {
+              "name": "Reverse Harem",
+              "value": "reverse harem"
+            },
+            {
+              "name": "Rewriting History",
+              "value": "rewriting history"
+            },
+            {
+              "name": "Romance",
+              "value": "romance"
+            },
+            {
+              "name": "Romantic Fantasy",
+              "value": "romantic fantasy"
+            },
+            {
+              "name": "RPG",
+              "value": "rpg"
+            },
+            {
+              "name": "Satire",
+              "value": "satire"
+            },
+            {
+              "name": "School",
+              "value": "school"
+            },
+            {
+              "name": "School Life",
+              "value": "school life"
+            },
+            {
+              "name": "Sci-Fi",
+              "value": "sci-fi"
+            },
+            {
+              "name": "Seinen",
+              "value": "seinen"
+            },
+            {
+              "name": "Shoujo",
+              "value": "shoujo"
+            },
+            {
+              "name": "Shounen",
+              "value": "shounen"
+            },
+            {
+              "name": "Slice Of Life",
+              "value": "slice of life"
+            },
+            {
+              "name": "Slow Life",
+              "value": "slow life"
+            },
+            {
+              "name": "Snarky Protagonist",
+              "value": "snarky protagonist"
+            },
+            {
+              "name": "Sorcery",
+              "value": "sorcery"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy"
+            },
+            {
+              "name": "Strong Female Lead",
+              "value": "strong female lead"
+            },
+            {
+              "name": "Supernatural",
+              "value": "supernatural"
+            },
+            {
+              "name": "Superpowers",
+              "value": "superpowers"
+            },
+            {
+              "name": "Survival",
+              "value": "survival"
+            },
+            {
+              "name": "Sword And Sorcery",
+              "value": "sword and sorcery"
+            },
+            {
+              "name": "Thriller",
+              "value": "thriller"
+            },
+            {
+              "name": "Time Travel",
+              "value": "time travel"
+            },
+            {
+              "name": "Tsundere",
+              "value": "tsundere"
+            },
+            {
+              "name": "Underdog",
+              "value": "underdog"
+            },
+            {
+              "name": "Unique Ability",
+              "value": "unique ability"
+            },
+            {
+              "name": "Vampire",
+              "value": "vampire"
+            },
+            {
+              "name": "Video Game",
+              "value": "video game"
+            },
+            {
+              "name": "Video Game Related",
+              "value": "video game related"
+            },
+            {
+              "name": "Video Game Tie-in",
+              "value": "video game tie-in"
+            },
+            {
+              "name": "Villainess",
+              "value": "villainess"
+            },
+            {
+              "name": "Violence",
+              "value": "violence"
+            },
+            {
+              "name": "VRMMO",
+              "value": "vrmmo"
+            },
+            {
+              "name": "War",
+              "value": "war"
+            },
+            {
+              "name": "Weak Protagonist",
+              "value": "weak protagonist"
+            },
+            {
+              "name": "Witch",
+              "value": "witch"
+            },
+            {
+              "name": "Zero To Hero",
+              "value": "zero to hero"
+            }
+          ]
+        }
+      ]
     }
   }
 }
